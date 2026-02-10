@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>RDXSTORE - Jasa Game Roblox Fish It</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .title {
+            font-size: clamp(28px, 6vw, 42px);
+            font-weight: 900;
+            color: #00ffea;
+            text-shadow: 0 0 15px rgba(0, 255, 234, 0.5);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .title::before {
+            content: "🐟";
+            font-size: 40px;
+        }
+
+        .title::after {
+            content: "🎣";
+            font-size: 40px;
+        }
+
+        .subtitle {
+            font-size: clamp(16px, 3vw, 18px);
+            color: #a0fffb;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(0, 40, 60, 0.8), rgba(0, 20, 40, 0.9));
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid rgba(0, 212, 255, 0.4);
+            display: flex;
+            flex-direction: column;
+            min-height: 380px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 255, 234, 0.2);
+            border-color: #00ffea;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(45deg, #005073, #107dac);
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.15);
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            background: rgba(0, 30, 60, 0.7);
+        }
+
+        .card p {
+            color: #c0ffff;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-size: clamp(15px, 2.5vw, 16px);
+            min-height: 60px;
+        }
+
+        .card a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-block;
+            padding: 12px 25px;
+            border: 2px solid #00ffea;
+            border-radius: 12px;
+            margin-top: auto;
+            background: linear-gradient(45deg, #0066ff, #00ccff);
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .card a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .card a:hover::before {
+            left: 100%;
+        }
+
+        .card a:hover {
+            color: #ffffff;
+            background: linear-gradient(45deg, #00ccff, #0066ff);
+            box-shadow: 0 0 20px rgba(0, 255, 234, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .label {
+            background: linear-gradient(to right, #0066ff, #00ffea);
+            color: #002244;
+            font-weight: 900;
+            text-align: center;
+            padding: 18px 15px;
+            font-size: clamp(18px, 3.5vw, 22px);
+            position: relative;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .label::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -10px;
+            height: 10px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #ff3366,
+                #ff3366 8px,
+                #00ffea 8px,
+                #00ffea 16px
+            );
+            z-index: 2;
+        }
+
+        /* Icons for each service */
+        .service-icon {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 3;
+            border: 2px solid #00ffea;
+        }
+
+        /* Water ripple effect */
+        .card-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(to top, rgba(0, 212, 255, 0.3), transparent);
+        }
+
+        /* Fish hook animation */
+        .fish-hook {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 30px;
+            animation: float 3s ease-in-out infinite;
+            z-index: 3;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(10deg); }
+        }
+
+        /* Loading animation */
+        .card-image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #005073 25%, #107dac 50%, #005073 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            z-index: 1;
+        }
+
+        .card-image.loaded::before {
+            display: none;
+        }
+
+        @keyframes loading {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            
+            .card {
+                min-height: 360px;
+            }
+            
+            .card-image {
+                height: 180px;
+            }
+            
+            .card-content {
+                padding: 20px;
+            }
+            
+            .label {
+                padding: 15px 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .card {
+                min-height: 340px;
+            }
+            
+            .card-image {
+                height: 160px;
+            }
+            
+            .title {
+                font-size: 24px;
+            }
+            
+            .title::before,
+            .title::after {
+                font-size: 30px;
+            }
+            
+            .card a {
+                padding: 15px 20px;
+                font-size: 15px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="title">RDXSTORE FISH IT</div>
+        <div class="subtitle">
+            Layanan joki terpercaya untuk game Roblox Fish It. Dapatkan ikan-ikan terbaik dengan bantuan profesional kami!
+        </div>
+    </div>
+
+    <div class="grid">
+        <!-- JOKI BOBBER dengan ikan di pancingan -->
+        <div class="card">
+            <div class="service-icon">🎣</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1524704796725-9fc3044a58b2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                     alt="Ikan di Pancingan Bobber" 
+                     loading="lazy">
+            </div>
+            <div class="card-content">
+                <p>Bobber terbaik untuk mendapatkan ikan besar di Fish It. Joki profesional siap membantu!</p>
+                <a href="https://adhwayafitripamunh-star.github.io/JOKI-BOBBERS/bobber.html" target="_blank">🎣 MASUK MENU BOBBER</a>
+            </div>
+            <div class="label">JOKI BOBBER</div>
+        </div>
+
+        <!-- JASA AFK dengan ikan di pancingan saat malam -->
+        <div class="card">
+            <div class="service-icon">⏰</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1536700503333-1c4e0f90a8a4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                     alt="Ikan di Pancingan AFK Malam" 
+                     loading="lazy">
+            </div>
+            <div class="card-content">
+                <p>Fishing otomatis saat Anda tidur! Dapatkan ikan tanpa harus online 24 jam.</p>
+                <a href="https://adhwayafitripamunh-star.github.io/JASA-AFK/afk.html" target="_blank">⏰ MASUK MENU AFK</a>
+            </div>
+            <div class="label">JASA AFK</div>
+        </div>
+
+        <!-- JOKI RODS dengan ikan besar di pancingan -->
+        <div class="card">
+            <div class="service-icon">🎏</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1576873601818-e91e8e2748ea?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                     alt="Ikan Besar di Fishing Rod" 
+                     loading="lazy">
+            </div>
+            <div class="card-content">
+                <p>Rods terkuat untuk ikan terbesar! Upgrade peralatan Anda sekarang.</p>
+                <a href="https://adhwayafitripamunh-star.github.io/JOKI-RODSS/rod.html" target="_blank">🎏 MASUK MENU RODS</a>
+            </div>
+            <div class="label">JOKI RODS</div>
+        </div>
+
+        <!-- JOKI KOIN dengan ikan menghasilkan koin -->
+        <div class="card">
+            <div class="service-icon">💰</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                     alt="Ikan Langka untuk Koin" 
+                     loading="lazy">
+            </div>
+            <div class="card-content">
+                <p>Dapatkan koin maksimal dari setiap ikan! Joki koin tercepat di Fish It.</p>
+                <a href="https://adhwayafitripamunh-star.github.io/COIN/COIN.html" target="_blank">💰 MASUK MENU KOIN</a>
+            </div>
+            <div class="label">JOKI COIN</div>
+        </div>
+
+        <!-- SECRET TUMBAL dengan ikan rahasia -->
+        <div class="card">
+            <div class="service-icon">🔮</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1522720833375-9c27ffb02a5e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                     alt="Ikan Rahasia Tumbal" 
+                     loading="lazy">
+            </div>
+            <div class="card-content">
+                <p>Ikan rahasia dan tumbal eksklusif! Hanya untuk kolektor sejati.</p>
+                <a href="https://adhwayafitripamunh-star.github.io/TUMBAL/SEC.html" target="_blank">🔮 MASUK MENU SECRET</a>
+            </div>
+            <div class="label">SECRET TUMBAL</div>
+        </div>
+
+        <!-- BATU ENCHANT dengan ikan enchant -->
+        <div class="card">
+            <div class="service-icon">💎</div>
+            <div class="fish-hook">🎣</div>
+            <div class="card-image">
+                <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" 
+                     alt="Ikan dengan Batu Enchant" 
+                     loading="lazy">
+            </div>
+            <div class="card-content">
+                <p>Batu enchant untuk power up maksimal! Dapatkan dari ikan spesial.</p>
+                <a href="https://adhwayafitripamunh-star.github.io/BATU-BATU/BATU.html" target="_blank">💎 MASUK MENU ENCHANT</a>
+            </div>
+            <div class="label">BATU ENCHANT</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Handle image loading
+        const imageContainers = document.querySelectorAll('.card-image');
+        
+        imageContainers.forEach(container => {
+            const img = container.querySelector('img');
+            
+            img.addEventListener('load', function() {
+                container.classList.add('loaded');
+            });
+            
+            if (img.complete) {
+                container.classList.add('loaded');
+            }
+            
+            // Fallback jika gambar gagal load
+            img.addEventListener('error', function() {
+                container.classList.add('loaded');
+                // Background fallback dengan warna gradien
+                container.style.background = 'linear-gradient(45deg, #005073, #107dac)';
+                container.innerHTML = '<div style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 60px; color: white;">🐟🎣</div>';
+            });
+        });
+        
+        // Add ripple effect to cards
+        const cards = document.querySelectorAll('.card');
+        
+        cards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('a')) {
+                    // Create ripple effect
+                    const ripple = document.createElement('div');
+                    ripple.style.position = 'absolute';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.background = 'rgba(0, 255, 234, 0.3)';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.animation = 'ripple 0.6s linear';
+                    ripple.style.pointerEvents = 'none';
+                    
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = e.clientX - rect.left - size/2 + 'px';
+                    ripple.style.top = e.clientY - rect.top - size/2 + 'px';
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                }
+            });
+            
+            // Add water sound effect on hover (optional)
+            card.addEventListener('mouseenter', function() {
+                const audio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAA==');
+                audio.volume = 0.1;
+                // Uncomment if you want sound
+                // audio.play().catch(e => console.log("Audio play failed"));
+            });
+        });
+        
+        // Add water bubbles animation
+        const createBubble = () => {
+            const bubble = document.createElement('div');
+            bubble.style.position = 'fixed';
+            const size = Math.random() * 40 + 20;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.background = 'radial-gradient(circle, rgba(0,255,234,0.3) 0%, rgba(0,212,255,0.1) 70%, transparent 100%)';
+            bubble.style.borderRadius = '50%';
+            bubble.style.left = Math.random() * 100 + 'vw';
+            bubble.style.top = '100vh';
+            bubble.style.zIndex = '-1';
+            bubble.style.pointerEvents = 'none';
+            
+            document.body.appendChild(bubble);
+            
+            // Animate bubble
+            const duration = Math.random() * 4000 + 3000;
+            bubble.animate([
+                { 
+                    top: '100vh', 
+                    opacity: 0.8,
+                    transform: 'scale(0.5)' 
+                },
+                { 
+                    top: '-100px', 
+                    opacity: 0,
+                    transform: 'scale(1.2)' 
+                }
+            ], {
+                duration: duration,
+                easing: 'cubic-bezier(0.33, 1, 0.68, 1)'
+            });
+            
+            setTimeout(() => bubble.remove(), duration);
+        };
+        
+        // Create initial bubbles
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => createBubble(), i * 300);
+        }
+        
+        // Continue creating bubbles
+        setInterval(createBubble, 1500);
+        
+        // Touch device optimizations
+        if ('ontouchstart' in window) {
+            document.body.classList.add('touch-device');
+            const links = document.querySelectorAll('.card a');
+            links.forEach(link => {
+                link.style.padding = '16px 25px';
+                link.style.minHeight = '56px';
+                link.style.display = 'flex';
+                link.style.alignItems = 'center';
+                link.style.justifyContent = 'center';
+                link.style.fontSize = '16px';
+            });
+            
+            // Larger tap targets
+            cards.forEach(card => {
+                card.style.cursor = 'pointer';
+            });
+        }
+        
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>
+
+</body>
+</html>
